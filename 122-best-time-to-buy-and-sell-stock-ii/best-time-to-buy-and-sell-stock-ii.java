@@ -22,29 +22,24 @@ class Solution {
     // }
     public int maxProfit(int[] prices) {
         int n = prices.length ;
-        int [][] dp = new int[n][2];
-        for (int[] row : dp) {
-            Arrays.fill(row, -1);
-        }
-        dp[n-1][0] =prices[n-1];
-        dp[n-1][1] = 0;
+        // int [][] dp = new int[n][2];
+        // for (int[] row : dp) {
+        //     Arrays.fill(row, -1);
+        // }
+        // B =prices[n-1];
+        // NB = 0;
+        int  curBuy,curNotBuy,aheadNotBuy=prices[n-1],aheadBuy = 0;
         for(int i = n-2 ; i >=0;i--){
-            for(int buy = 0 ; buy < 2 ; buy++){
-                int profit = 0;
-                if(buy == 1){
-                    profit = Math.max(
-                    -prices[i] + dp[i + 1][0] ,
-                    dp[i + 1][1]);
-                }
-                else{
-                    profit = Math.max(
-                    prices[i] + dp[i + 1][1] ,
-                    dp[i + 1][0]);
-                }
-                dp[i][buy] = profit;  
-            }
+            curBuy = Math.max(
+                    -prices[i] + aheadNotBuy ,
+                    aheadBuy );
+            curNotBuy =Math.max(
+                    prices[i] + aheadBuy ,
+                    aheadNotBuy);
+            aheadBuy = curBuy;
+            aheadNotBuy = curNotBuy  ;
         }
-        return dp[0][1];
+        return aheadBuy;
 
         
     }
