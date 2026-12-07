@@ -19,20 +19,29 @@ class Solution {
         return profit;
     }
     public int maxProfit(int[] prices) {
-        List<List<List<Integer>>> dp = new ArrayList<>(prices.length);
         int n  = prices.length;
-        for(int i  =  0 ; i < n;i++){
-            List<List<Integer>> buyList =  new ArrayList<>(2);
-            for(int j = 0 ; j < 2;j++){
-                List<Integer> capList = new ArrayList<>(3);
-                for(int cap = 0 ; cap <= 2;cap++){
-                    capList.add(-1);
+        int [][][] dp = new int[n+1][2][3];
+        dp[n][1][0] =0;
+        dp[n][0][0] = 0;
+        for(int i  =  n-1 ; i >=0;i--){
+            for(int buy = 0 ; buy <= 1;buy++){
+                for(int cap = 1 ; cap <= 2;cap++){
+                    if(buy == 1){
+                        dp[i][buy][cap] = Math.max(
+                        (-prices[i] + dp[i + 1][0][cap]),
+                        (0 + dp[i + 1][1][cap]));
+                    }
+                    else{
+                        dp[i][buy][cap] = Math.max(
+                        (prices[i] + dp[i + 1][1][cap-1]),
+                        (0 + dp[i + 1][0][cap]));
+                    }
                 }
-                buyList.add(capList);
             }
-            dp.add(buyList);
+            
         }
-        return stockProfit(0,prices,1,dp,2);
+        
+        return dp[0][1][2];
 
 
     }
